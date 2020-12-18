@@ -1,3 +1,5 @@
+# Step 1 - Installing WiFi firmware files
+
 1. Boot into OSX and run the following in terminal: `ioreg -l | grep C-4364`
 
 It will show something like:
@@ -18,3 +20,23 @@ It'll be different depending on your exact model.
    a. [Identifying your MacBook Pro Model](https://support.apple.com/en-us/HT201300) or [Identifying your MacBook Air Model](https://support.apple.com/en-au/HT201862)
 
 - Credit to [@mikeeq](https://github.com/mikeeq) for the write up.
+
+# Step 2 - Installing IWD
+
+```
+sudo pacman -S iwd wifi-fix-mbp
+systemctl stop wpa_supplicant
+systemctl mask wpa_supplicant
+sudo nano /etc/NetworkManager/NetworkManager.conf
+```
+paste in this at the end:
+```
+[device]
+wifi.backend=iwd
+```
+Run:
+```
+systemctl enable iwd
+systemctl enable wifi-fix.service
+```
+then reboot.
