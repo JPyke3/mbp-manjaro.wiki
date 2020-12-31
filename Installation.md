@@ -28,7 +28,7 @@
 7. After booting into Manjaro, open a terminal window and run the following commands:
 ```
 systemctl start systemd-timesyncd.service
-sudo sed -i 's/https:\/\/jacobpyke.xyz/http:\/\/mbp-repo.jacobpyke.xyz/' /etc/pacman.conf
+sudo sed -i 's/https:\/\/jacobpyke.xyz/https:\/\/mbp-repo.jacobpyke.xyz/' /etc/pacman.conf
 sudo pacman -R calamares
 sudo pacman -S calamares-mbp
 ```
