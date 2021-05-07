@@ -40,3 +40,16 @@ systemctl enable iwd
 systemctl enable wifi-fix.service
 ```
 then reboot.
+
+Check if iwd is working.
+```
+iwdctl
+```
+If not, try install lib32 package and reenable iwd and wifi-fix
+
+```
+sudo pacman -S glibc lib32-glibc
+systemctl enable iwd
+systemctl enable wifi-fix.service
+```
+then reboot.
