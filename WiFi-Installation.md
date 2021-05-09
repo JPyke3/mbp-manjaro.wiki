@@ -1,5 +1,7 @@
 # Step 1 - Installing WiFi firmware files
 
+A more up to date guide, including support for 16,1 and 16,2 models, can also be found [on the t2linux wiki](https://wiki.t2linux.org/guides/wifi/)
+
 1. Boot into OSX and run the following in terminal: `ioreg -l | grep C-4364`
 
 It will show something like:
