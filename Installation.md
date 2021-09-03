@@ -30,7 +30,17 @@
 systemctl start systemd-timesyncd.service
 sudo sed -i 's/https:\/\/jacobpyke.xyz/https:\/\/mbp-repo.jacobpyke.xyz/' /etc/pacman.conf
 sudo pacman -R calamares
-sudo pacman -S calamares-mbp
+sudo pacman -Sy cmake extra-cmake-modules pkgconfig
+sudo pacman -Sy lib32-glibc gcc
+wget https://github.com/KDE/kpmcore/archive/v4.2.0.tar.gz
+tar -xvf v4.2.0.tar.gz
+cd kpmcore-4.2.0
+mkdir build
+cd build
+cmake ..
+sudo make install
+sudo pacman -Sy calamares-mbp
+sudo calamares
 ```
 8. Open the installer and proceed normally until you hit the partitioning stage
 9. Click Manual Partitioning
