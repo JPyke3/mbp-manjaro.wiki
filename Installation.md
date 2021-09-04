@@ -3,13 +3,13 @@
 [See releases](https://github.com/JPyke3/mbp-manjaro/releases)
 
 # Hardware Requirements
-* USB-C to ethernet cable adapter.
+* USB-C to Ethernet cable adapter.
   * Whilst you can install this over WiFi, it would make it alot easier to use an Adapter. If you would like to use the WiFi to set up Manjaro then refer to the "In order to get WiFi working" Section after you have booted Manjaro
 * USB-C to USB Adapter
 
 # Install Procedure
-1. Partition your drive in MacOS ready for a linux install. You can either use Disk Utility or use Bootcamp, important thing is, is that you have two partitions (Your MacOS partition and your new linux one) (It isn't recommended that you totally delete MacOS as firmware updates are applied through it).
-2. Flash your iso to a USB Stick, If you want a easy way to do this. Use [Balena Etcher](https://www.balena.io/etcher/). For a more command line way of doing this, use dd.
+1. Partition your drive in MacOS ready for a Linux install. You can either use Disk Utility or use BootCamp, important thing is, is that you have two partitions (Your MacOS partition and your new Linux one) (It isn't recommended that you totally delete MacOS as firmware updates are applied through it).
+2. Flash your ISO to a USB Stick, If you want a easy way to do this. Use [Balena Etcher](https://www.balena.io/etcher/). For a more command line way of doing this, use dd.
 3. Disable MacOS secure boot. [Apple's Documentation](https://support.apple.com/en-au/HT208330)
 
    a. Turn on your Mac, then press and hold Command (⌘)-R immediately after you see the Apple logo to start up from macOS Recovery.  
@@ -22,9 +22,10 @@
   
    e. Reboot your Mac.
   
-4. Once Secure boot is diabled, fully shutdown your Computer and Power it on again whilst holding the Option (⌥) key.
+4. Once Secure boot is disabled, fully shutdown your Computer and Power it on again whilst holding the Option (⌥) key.
 5. Select the yellow EFI System using the arrow keys and hit enter.
 6. Scroll down to `Boot x86 64 {Your Edition}` using the arrow keys and press enter.
+  a. If Manjaro will not boot,try setting a time zone in GRUB.
 7. After booting into Manjaro, open a terminal window and run the following commands:
 ```
 systemctl start systemd-timesyncd.service
